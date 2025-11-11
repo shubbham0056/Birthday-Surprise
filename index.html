@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ffb6c1, #ffd6e0);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    transition: background 1s ease;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    color: #ff3366;
+    margin-top: 60px;
+    text-shadow: 0 0 20px #fff, 0 0 30px #ff66b2;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 20px #ff99cc, 0 0 40px #ff66b2; }
+    to { text-shadow: 0 0 30px #ff66b2, 0 0 60px #ff3366; }
+  }
+
+  p {
+    font-size: 1.2em;
+    color: #fff;
+    max-width: 600px;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+  }
+
+  button {
+    background: #ff66b2;
+    color: white;
+    border: none;
+    font-size: 1.1em;
+    padding: 14px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 102, 178, 0.6);
+    transition: transform 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: #ff85c1;
+  }
+
+  #surprisePhoto {
+    opacity: 0;
+    margin-top: 30px;
+    transition: all 1s ease;
+    transform: scale(0.8);
+  }
+
+  #surprisePhoto.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  #surprisePhoto img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+    animation: pulse 2s infinite alternate;
+    cursor: pointer;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); box-shadow: 0 0 20px rgba(255, 105, 180, 0.6); }
+    to { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 105, 180, 0.9); }
+  }
+
+  #touchText {
+    color: #fff;
+    font-size: 1.3em;
+    font-weight: 600;
+    margin-top: 10px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s ease;
+    text-shadow: 0 0 10px #ff66b2;
+    animation: blink 1.5s infinite alternate;
+  }
+
+  #touchText.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @keyframes blink {
+    from { opacity: 0.5; }
+    to { opacity: 1; color: #ffeff7; }
+  }
+
+  #fullscreenOverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999;
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #fullscreenOverlay img {
+    width: 80%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+  }
+
+  #quote {
+    color: #fff;
+    font-size: 1.4em;
+    margin-top: 20px;
+    max-width: 80%;
+    text-align: center;
+    font-style: italic;
+    text-shadow: 0 0 10px #ff66b2;
+  }
+
+  #closeBtn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 2em;
+    cursor: pointer;
+    text-shadow: 0 0 10px #ff66b2;
+  }
+
+  /* 🎂 Cake Screen */
+  #cakeScreen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(to top right, #e5a9f2, #ffd1f3);
+    animation: fadeIn 1s ease forwards;
+  }
+
+  #cakeScreen h2 {
+    color: #ff4da6;
+    font-size: 2.5em;
+    text-shadow: 0 0 15px #fff, 0 0 25px #ff66cc;
+    animation: pulseText 2s infinite alternate;
+  }
+
+  @keyframes pulseText {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.05); opacity: 1; }
+  }
+
+  .cake {
+    position: relative;
+    width: 200px;
+    height: 180px;
+    margin-top: 20px;
+  }
+
+  .layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, #ff80b3, #ff4da6);
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: all 1s ease;
+  }
+
+  .layer.bottom { width: 200px; height: 50px; bottom: 0; }
+  .layer.middle { width: 160px; height: 40px; bottom: 50px; }
+  .layer.top { width: 120px; height: 35px; bottom: 90px; }
+
+  .candle {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 15px;
+    height: 50px;
+    background: #fff;
+    border-radius: 10px;
+    transform: translateX(-50%);
+  }
+
+  .flame {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 12px;
+    height: 20px;
+    background: orange;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.3s infinite alternate;
+  }
+
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    to { transform: translateX(-50%) scale(1.2); opacity: 1; }
+  }
+
+  /* 🎂 Cake cutting animation */
+  .cut .top { transform: translate(-60px, -15px) rotate(-5deg); }
+  .cut .middle { transform: translate(60px, 0px) rotate(5deg); }
+  .cut .bottom { transform: translate(-40px, 15px) rotate(-3deg); }
+
+  #cutMessage {
+    color: #fff;
+    font-size: 1.3em;
+    margin-top: 20px;
+    text-shadow: 0 0 15px #ff99cc;
+    display: none;
+    animation: glowText 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowText {
+    from { text-shadow: 0 0 10px #ff66b2; transform: scale(1); }
+    to { text-shadow: 0 0 30px #fff; transform: scale(1.05); }
+  }
+
+  /* 🐼 Panda stickers */
+  .sticker {
+    width: 80px;
+    position: absolute;
+    animation: float 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20px); }
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 1.1em;
+  }
+</style>
+</head>
+<body>
+
+<!-- 🌸 Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2023/04/12/audio_0c458b6e36.mp3" type="audio/mp3">
+</audio>
+
+<!-- 🎀 Main Page -->
+<div id="mainContent">
+  <h1>🎂 Happy Birthday My Love 💕</h1>
+  <p>You’re the most beautiful part of my life. Every smile of yours lights up my world. On this special day, I just want you to know — I love you endlessly and I’m so lucky to have you 💖</p>
+  <button onclick="revealSurprise()">💌 Click to Reveal My Surprise 💌</button>
+
+  <div id="surprisePhoto">
+    <img src="gf.jpeg" alt="My Love" onclick="openFullscreen()">
+    <div id="touchText">💞 Touch Me 💞</div>
+  </div>
+
+  <div class="footer">With all my love — ❤️ Yours Forever ❤️</div>
+</div>
+
+<!-- 💞 Full-screen Overlay -->
+<div id="fullscreenOverlay">
+  <span id="closeBtn" onclick="closeFullscreen()">×</span>
+  <img src="gf2.jpeg" alt="My Love Fullscreen">
+  <div id="quote">"In your eyes, I found my home. In your heart, I found my forever. 💖"</div>
+</div>
+
+<!-- 🎂 Cake Screen -->
+<div id="cakeScreen">
+  <h2>🎂 Let's Cut the Cake! 🎂</h2>
+  <div class="cake" id="cake">
+    <div class="flame" id="flame"></div>
+    <div class="candle"></div>
+    <div class="layer top"></div>
+    <div class="layer middle"></div>
+    <div class="layer bottom"></div>
+  </div>
+  <button onclick="cutCake()">🍰 Click to Cut the Cake 🍰</button>
+  <div id="cutMessage">🎉 Happy Birthday, Cuttuuuuuu! You make my world beautiful 💖</div>
+</div>
+
+<!-- 🐼 Panda Stickers -->
+<img src="panda1.png" class="sticker" style="top:20%; left:5%;">
+<img src="panda2.png" class="sticker" style="top:70%; right:10%;">
+<img src="panda3.png" class="sticker" style="top:50%; left:40%;">
+
+<!-- 🎵 Cake Cutting Sound -->
+<audio id="cakeSound">
+  <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_9f75f5d869.mp3" type="audio/mp3">
+</audio>
+
+<script>
+  function revealSurprise() {
+    document.getElementById('surprisePhoto').classList.add('show');
+    document.getElementById('touchText').classList.add('show');
+  }
+
+  function openFullscreen() {
+    document.getElementById('fullscreenOverlay').style.display = 'flex';
+  }
+
+  function closeFullscreen() {
+    document.getElementById('fullscreenOverlay').style.display = 'none';
+    setTimeout(() => {
+      document.getElementById('mainContent').style.display = 'none';
+      document.body.style.background = '#f8c3f8';
+      document.getElementById('cakeScreen').style.display = 'flex';
+    }, 800);
+  }
+
+  function cutCake() {
+    document.getElementById('flame').style.display = 'none';
+    document.getElementById('cutMessage').style.display = 'block';
+    document.getElementById('cake').classList.add('cut');
+    document.getElementById('cakeSound').play();
+    createConfetti();
+  }
+
+  function createConfetti() {
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement('div');
+      confetti.style.position = 'fixed';
+      confetti.style.width = '8px';
+      confetti.style.height = '8px';
+      confetti.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = Math.random() * -10 + 'vh';
+      confetti.style.opacity = Math.random();
+      confetti.style.borderRadius = '50%';
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+      confetti.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }
+  }
+
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+</body>
+</html>
